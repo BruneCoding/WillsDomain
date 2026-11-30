@@ -1,0 +1,15 @@
+{
+  "mode": "dark",
+  "bg": "#0a0b13",
+  "accent": "#ffd700",
+  "accent2": "#aa8213",
+  "glassOp": 0.02,
+  "brdOp": 0.02,
+  "radius": 6,
+  "scale": 0.94,
+  "blur": 0,
+  "sidebar": 254,
+  "font": "mono",
+  "bgStyle": "aurora",
+  "glass": false
+}
