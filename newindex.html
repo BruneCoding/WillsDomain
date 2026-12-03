@@ -126130,6 +126130,35 @@
                                                                                                                     fr.readAsText(f);
                                                                                                                     input.value = '';
                                                                                                                 }
+
+
+
+                                                                                                                async function autoLoadNovaTheme() {
+    try {
+      const url = 'https://raw.githubusercontent.com/BruneCoding/WillsDomain/main/nova-theme.json';
+      
+      // 1. Fetch the JSON file from the raw GitHub URL
+      const response = await fetch(url);
+      const textData = await response.text();
+      
+      // 2. Wrap the text data into a JavaScript File object
+      const file = new File([textData], 'nova-theme.json', { type: 'application/json' });
+      
+      // 3. Create a mock input object that matches what czImport expects (input.files[0])
+      const mockInput = {
+        files: [file]
+      };
+      
+      // 4. Pass the mock input into your existing czImport function
+      czImport(mockInput);
+      
+    } catch (error) {
+      console.error('Failed to auto-load theme JSON:', error);
+    }
+  }
+
+  // Automatically trigger the function when the page finishes loading
+  window.addEventListener('DOMContentLoaded', autoLoadNovaTheme);
                                                                                                                 /* Liquid-glass displacement map: R encodes horizontal bend, G vertical — flat
    (neutral 0.5) through the centre, ramping hard toward the edges so the
    backdrop only refracts at the rim, like light through the lip of a lens. */
